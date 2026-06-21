@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UltraCure Home Care | Experience True Clean</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#f0fbfb', 100: '#dcf6f6', 200: '#bfebeb', 300: '#93dadb',
+                            400: '#5fc0c2', 500: '#0a8282', 600: '#08696a', 700: '#075354',
+                            800: '#064344', 900: '#051f20',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #0a8282; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #08696a; }
+        .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
+        .bubble-bg { background-color: #f0fbfb; background-image: radial-gradient(#bfebeb 2px, transparent 2px); background-size: 30px 30px; }
+        .truncate-2-lines { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased overflow-x-hidden relative">
+
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+
+    <header class="fixed w-full top-0 z-40 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-11 h-11 relative flex items-center justify-center bg-white rounded-xl shadow-md border border-slate-100 p-1">
+                        <img src="logo.jpg" alt="UltraCure Logo" class="w-full h-full object-contain">
+                    </div>
+                    <span class="font-bold text-2xl text-slate-900 tracking-tight">Ultra<span class="text-brand-500">Cure</span></span>
+                </div>
+                <nav class="hidden lg:flex space-x-8 items-center">
+                    <a href="#home" class="text-slate-600 hover:text-brand-500 font-medium transition-colors">Home</a>     
+                    <a href="#About" class="text-slate-600 hover:text-brand-500 font-medium transition-colors">About Us</a>
+                    <a href="#products" class="text-slate-600 hover:text-brand-500 font-medium transition-colors">Products</a>
+                    <a href="#payment" class="text-slate-600 hover:text-brand-500 font-medium transition-colors">Payment Info</a>
+                    <a href="#contact" class="text-slate-600 hover:text-brand-500 font-medium transition-colors">Factory Address</a>
+                    <a href="https://wa.me/917043371639?text=I%20want%20to%20order%20UltraCure%20products" target="_blank" class="bg-brand-500 hover:bg-brand-600 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> Order Now
+                    </a>
+                </nav>
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-500 focus:outline-none p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-1 flex flex-col">
+                <a href="#home" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-brand-500 rounded-lg" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Home</a>
+                <a href="#faq" class="text-slate-600 hover:text-brand-500 font-medium transition-colors">FAQ</a>
+                <a href="#About" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-brand-500 rounded-lg" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About</a>
+                <a href="#products" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-brand-500 rounded-lg" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Products</a>
+                <a href="#payment" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-brand-500 rounded-lg" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Payment Info</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium text-slate-700 hover:text-brand-500 rounded-lg" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Factory Address</a>
+                <a href="https://wa.me/917043371639?text=I%20want%20to%20order%20UltraCure%20products" target="_blank" class="mt-4 w-full bg-emerald-600 text-white px-3 py-3 rounded-xl font-medium flex justify-center items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Contact WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden bg-brand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left animate-slide-up">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-brand-500 font-semibold text-sm shadow-sm mb-6 border border-brand-100">
+                        <i class="fa-solid fa-sparkles"></i> Direct from Factory Catalog
+                    </div>
+                    <h1 class="text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-6 tracking-tight">
+                        Complete Cleaning <br/>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-teal-600">Solutions for Your Home</span>
+                    </h1>
+                    <p class="text-base text-slate-600 mb-8 max-w-xl mx-auto lg:mx-0">
+                        From precision fabric care to institutional liquid dishwash cans, discover advanced formulas optimized for daily dirt destruction and deep sanitary protection.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#products" class="bg-brand-500 hover:bg-brand-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-all shadow-lg text-center min-w-[200px]">
+                            Explore Products
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative animate-fade-in mt-10 lg:mt-0 flex items-center justify-center h-80 w-full max-w-md mx-auto">
+                    <div class="absolute w-72 h-72 rounded-full bg-brand-400/20 blur-3xl"></div>
+                    <img src="cccc.png" alt="Detergent 1L" class="absolute w-24 z-10 transform -translate-x-24 -translate-y-4 -rotate-12 bg-white p-2 rounded-xl shadow-md border">
+                    <img src="tuu.png" alt="Dishwash Yellow 5L" class="absolute w-28 z-30 animate-float bg-white p-2 rounded-2xl shadow-xl border-2">
+                    <img src="lemon.png" alt="Dishwash Green 5L" class="absolute w-24 z-20 transform translate-x-16 translate-y-6 rotate-6 bg-white p-1.5 rounded-xl shadow-md border">
+                    <img src="meoww.jpg.jpeg" alt="Toilet Cleaner" class="absolute w-20 z-10 transform translate-x-28 -rotate-6 bg-white p-1.5 rounded-lg shadow-md border">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-20 bubble-bg">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-brand-500 font-bold tracking-wider uppercase text-sm mb-2">Our Premium Catalog</h2>
+                <h3 class="text-3xl font-bold text-slate-900 mb-4">True Value Cleaners</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 group flex flex-col transform transition-all duration-300 hover:scale-[1.02]">
+                    <div class="relative h-56 bg-white flex items-center justify-center p-4 border-b border-slate-50">
+                        <img src="cccc.png" alt="powerfull Matic Liquid Detergent" class="h-full object-contain transform group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-500 text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Fabric Care</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-1 gap-1">
+                            <h4 class="text-sm font-bold text-slate-900 leading-tight truncate-2-lines">powerfull Matic Liquid Detergent</h4>
+                            <span class="text-base font-black text-brand-500 whitespace-nowrap">₹280</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-semibold mb-2">1 Litre Bottle</span>
+                        <p class="text-slate-500 text-[11px] mb-4 flex-grow leading-relaxed">Ultracure Matic Liquid Detergent is a powerful laundry cleaning solution specially formulated for washing machines. Its advanced cleaning formula helps remove tough stains, dirt, and odors while keeping clothes fresh, soft, and bright.</p>
+                        <a href="https://wa.me/917043371639?text=I%20want%20to%20order%20Ultracure%20Matic%20Liquid%20Detergent" target="_blank" class="w-full py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-all flex justify-center items-center gap-1 shadow-sm"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 group flex flex-col transform transition-all duration-300 hover:scale-[1.02]">
+                    <div class="relative h-56 bg-white flex items-center justify-center p-4 border-b border-slate-50">
+                        <img src="cc.png" alt="Ultracure Black Phenyl Floor Cleaner" class="h-full object-contain transform group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Surface Care</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-1 gap-1">
+                            <h4 class="text-sm font-bold text-slate-900 leading-tight truncate-2-lines">Ultracure Black Phenyl Floor Cleaner</h4>
+                            <span class="text-base font-black text-brand-500 whitespace-nowrap">₹120</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-semibold mb-2">1 Litre Bottle</span>
+                        <p class="text-slate-500 text-[11px] mb-4 flex-grow leading-relaxed">Ultracure Matic Liquid Detergent is a powerful laundry cleaning solution specially formulated for washing machines. Its advanced cleaning formula helps remove tough stains, dirt, and odors while keeping clothes fresh, soft, and bright.</p>
+                        <a href="https://wa.me/917043371639?text=I%20want%20to%20order%20Ultracure%20Black%20Phenyl" target="_blank" class="w-full py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-all flex justify-center items-center gap-1 shadow-sm"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 group flex flex-col transform transition-all duration-300 hover:scale-[1.02]">
+                    <div class="relative h-56 bg-white flex items-center justify-center p-4 border-b border-slate-50">
+                        <img src="meoww.jpg.jpeg" alt="Ultracure Toilet Cleaner Power Plus" class="h-full object-contain transform group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-indigo-600 text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Sanitary Care</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-1 gap-1">
+                            <h4 class="text-sm font-bold text-slate-900 leading-tight truncate-2-lines">Ultracure Toilet Cleaner Power Plus</h4>
+                            <span class="text-base font-black text-brand-500 whitespace-nowrap">₹149</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-semibold mb-2">500 ml Bottle</span>
+                        <p class="text-slate-500 text-[11px] mb-4 flex-grow leading-relaxed">UltraCure Toilet Cleaner Power Plus is a powerful toilet and bathroom cleaning solution designed to provide deep cleaning, superior hygiene, and long-lasting freshness. Its thick formula clings to surfaces for better cleaning action, helping remove tough stains, limescale, rust marks, and water stains while killing 99.9% of germs.</p>
+                        <a href="https://wa.me/917043371639?text=I%20want%20to%20order%20Ultracure%20Toilet%20Cleaner" target="_blank" class="w-full py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-all flex justify-center items-center gap-1 shadow-sm"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 group flex flex-col transform transition-all duration-300 hover:scale-[1.02]">
+                    <div class="relative h-56 bg-white flex items-center justify-center p-4 border-b border-slate-50">
+                        <img src="a.png" alt="Ultracure Extra Strong Floor Cleaner" class="h-full object-contain transform group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Heavy Duty</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-1 gap-1">
+                            <h4 class="text-sm font-bold text-slate-900 leading-tight truncate-2-lines">Ultracure Extra Strong Floor Cleaner</h4>
+                            <span class="text-base font-black text-brand-500 whitespace-nowrap">₹150</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-semibold mb-2">Rose Fragrance</span>
+                        <p class="text-slate-500 text-[11px] mb-4 flex-grow leading-relaxed">UltraCure Extra Strong Floor Cleaner is a powerful floor cleaning solution specially formulated to remove dirt, stains, and unpleasant odours while leaving floors fresh and hygienically clean. Its advanced cleaning formula effectively cleans a variety of floor surfaces, making it ideal for homes, offices, shops, hospitals, and commercial spaces.</p>
+                        <a href="https://wa.me/917043371639?text=I%20want%20to%20order%20Ultracure%20Extra%20Strong%20Floor%20Cleaner" target="_blank" class="w-full py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-all flex justify-center items-center gap-1 shadow-sm"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 group flex flex-col transform transition-all duration-300 hover:scale-[1.02]">
+                    <div class="relative h-56 bg-white flex items-center justify-center p-4 border-b border-slate-50">
+                        <img src="lemon.png" alt="Ultracure Liquid Dish Wash green" class="h-full object-contain transform group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Kitchen Care</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-1 gap-1">
+                            <h4 class="text-sm font-bold text-slate-900 leading-tight truncate-2-lines">Ultracure Liquid Dish Wash (Lemon)</h4>
+                            <span class="text-base font-black text-brand-500 whitespace-nowrap">₹189</span>
+                        </div>
+                        <span class="text-[10px] text-amber-600 font-bold mb-2">Ultra Power • 5 Litre Can</span>
+                        <p class="text-slate-500 text-[11px] mb-4 flex-grow leading-relaxed">UltraCure Liquid Dish Wash green is a powerful and effective dishwashing liquid specially formulated to remove grease, oil, and food residue from utensils. Its concentrated formula delivers sparkling clean dishes while being gentle on hands. With a refreshing lemon fragrance, it leaves utensils fresh, shiny, and hygienically clean after every wash.</p>
+                        <a href="https://wa.me/917043371639?text=I%20want%20to%20order%20Ultracure%20Dish%20Wash%20Lemon%205L" target="_blank" class="w-full py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-all flex justify-center items-center gap-1 shadow-sm"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 group flex flex-col transform transition-all duration-300 hover:scale-[1.02]">
+                    <div class="relative h-56 bg-white flex items-center justify-center p-4 border-b border-slate-50">
+                        <img src="tuu.png" alt="Ultracure Liquid Dish Wash yellow" class="h-full object-contain transform group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-teal-600 text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Kitchen Care</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-1 gap-1">
+                            <h4 class="text-sm font-bold text-slate-900 leading-tight truncate-2-lines">Ultracure Liquid Dish Wash yellow (lemon)</h4>
+                            <span class="text-base font-black text-brand-500 whitespace-nowrap">₹189</span>
+                        </div>
+                        <span class="text-[10px] text-teal-600 font-bold mb-2">Eco Active • 5 Litre Can</span>
+                        <p class="text-slate-500 text-[11px] mb-4 flex-grow leading-relaxed">UltraCure Liquid Dish Wash yellow is a powerful and effective dishwashing liquid specially formulated to remove grease, oil, and food residue from utensils. Its concentrated formula delivers sparkling clean dishes while being gentle on hands. With a refreshing lemon fragrance, it leaves utensils fresh, shiny, and hygienically clean after every wash</p>
+                        <a href="https://wa.me/917043371639?text=I%20want%20to%20order%20Ultracure%20Dish%20Wash%20Fresh%205L" target="_blank" class="w-full py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-all flex justify-center items-center gap-1 shadow-sm"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 group flex flex-col transform transition-all duration-300 hover:scale-[1.02]">
+                    <div class="relative h-56 bg-white flex items-center justify-center p-4 border-b border-slate-50">
+                        <img src="b.png" alt="Ultracure Glass Cleaner" class="h-full object-contain transform group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 bg-cyan-600 text-white text-[9px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Surface Care</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-1 gap-1">
+                            <h4 class="text-sm font-bold text-slate-900 leading-tight truncate-2-lines">Ultracure Glass Cleaner (Sparkling Shine)</h4>
+                            <span class="text-base font-black text-brand-500 whitespace-nowrap">₹109</span>
+                        </div>
+                        <span class="text-[10px] text-cyan-600 font-bold mb-2">All in 1 Clean • 500 ml</span>
+                        <p class="text-slate-500 text-[11px] mb-4 flex-grow leading-relaxed">UltraCure Glass Cleaner is a fast-acting, all-in-one cleaning solution specially designed to deliver a crystal-clear, streak-free shine on glass and smooth surfaces. Its advanced formula effectively removes dust, fingerprints, smudges, grease, and water marks, leaving surfaces sparkling clean and fresh.</p>
+                        <a href="https://wa.me/917043371639?text=I%20want%20to%20order%20Ultracure%20Glass%20Cleaner" target="_blank" class="w-full py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-all flex justify-center items-center gap-1 shadow-sm"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-brand-500 font-bold tracking-wider uppercase text-sm mb-2">Secure Transactions</h2>
+                <h3 class="text-3xl font-bold text-slate-900">Payment Information</h3>
+                <p class="text-slate-500 text-sm mt-2">Clear, straightforward payment routes directly handling your factory dispatches.</p>
+            </div>
+            
+            <div class="bg-slate-50 border border-slate-100 rounded-3xl p-6 sm:p-10 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-building-columns text-brand-500"></i> 
+                    </h4>
+                </div>
+                
+                <div class="flex flex-col items-center justify-center border-t md:border-t-0 md:border-l border-slate-200 pt-6 md:pt-0 md:pl-8">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Accepting UPI & WhatsApp Orders</span>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center">
+                        <i class="fa-solid fa-qrcode text-6xl text-slate-700 mb-2"></i>
+                        <span class="text-xs font-semibold text-slate-600">UPI ID: 7043371639@nyes</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 text-center mt-3 max-w-xs">Share your transaction screenshot alongside complete delivery addresses on WhatsApp directly after finishing payment transfers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(#075354_1px,transparent_1px)] [background-size:16px_16px] opacity-20"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                                     
+                     
+<div class="mb-12">
+    <span class="text-brand-400 font-bold tracking-wider uppercase text-xs block mb-2">
+    <section id="About"
+        About UltraCure
+    </span>
+
+    <h3 class="text-3xl font-extrabold mb-6 tracking-tight">
+        Dedicated to Quality & Hygiene
+    </h3>
+
+    <p class="text-slate-300 leading-relaxed mb-4">
+        <strong>UltraCure Home Care</strong> is a trusted manufacturer of premium
+        home cleaning and hygiene products. We are committed to providing
+        high-quality solutions that deliver powerful cleaning, long-lasting
+        freshness, and superior protection for homes, offices, and commercial
+        spaces.
+    </p>
+
+    <p class="text-slate-300 leading-relaxed">
+        Our products are manufactured with advanced formulations and strict
+        quality standards to ensure excellent performance and customer
+        satisfaction. From floor cleaners and dishwash liquids to toilet
+        cleaners and fabric care solutions, UltraCure offers reliable products
+        designed to make everyday cleaning easier and more effective.
+    </p>
+</div>
+<span class="text-brand-400 font-bold tracking-wider uppercase text-xs block mb-2">private limited</span>
+                    <h3 class="text-3xl font-extrabold mb-6 tracking-tight">Factory Address</h3>
+<div class="space-y-6 text-slate-300 text-sm">
+                        <div class="flex gap-4 items-start">
+                            <i class="fa-solid fa-location-dot text-brand-400 text-xl mt-1 flex-shrink-0"></i>
+                            <p class="leading-relaxed">
+                                <strong>Prabhaya Industries Pvt. Ltd.</strong><br>
+                                Plot No. 6, Narnarayan Industrial Park-1,<br>
+                                Kubadthal, Daskroi, Ahmedabad,<br>
+                                Pincode: 382430
+                            </p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <i class="fa-solid fa-phone text-brand-400 text-lg mt-1 flex-shrink-0"></i>
+                            <p>+91 70433 71639</p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <i class="fa-solid fa-envelope text-brand-400 text-lg mt-1 flex-shrink-0"></i>
+                            <p>ultracurehomecare@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-800/50 backdrop-blur border border-slate-700/50 p-6 rounded-2xl flex flex-col justify-center">
+                    <h4 class="font-bold text-lg mb-2 flex items-center gap-2 text-brand-400">
+                        <i class="fa-solid fa-clock"></i> Factory Hours
+                    </h4>
+                    <p class="text-slate-300 text-xs mb-4">You are welcome to clear business queries, book logistics dispatches, or manage retail orders.</p>
+                    <table class="w-full text-xs text-slate-300">
+                        <tr class="border-b border-slate-700/50"><td class="py-2 font-semibold">Mon - Sat:</td><td class="py-2 text-right">11:00 AM - 06:00 PM</td></tr>
+                        <tr><td class="py-2 font-semibold">Sunday & Wednesday:</td><td class="py-2 text-right text-red-400">Closed</td></tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+                <p>&copy; 2026 UltraCure Home Care. All Rights Reserved. Designed for deep sanitary protection.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'bg-white');
+                navbar.classList.remove('glass');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-white');
+                navbar.classList.add('glass');
+            }
+        });
+    </script>
+</body>
+</html>
